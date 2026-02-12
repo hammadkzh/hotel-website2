@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Admin Panel - User & Staff Management</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-hotel"></i> Hotel Admin</h2>
+            </div>
+            <ul class="menu">
+                <li><a href="#dashboard" class="active"><i class="fas fa-dashboard"></i> Dashboard</a></li>
+                <li class="divider">WEBSITE MANAGEMENT</li>
+                <li><a href="#hero"><i class="fas fa-image"></i> Hero Section</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> About Section</a></li>
+                <li><a href="#rooms"><i class="fas fa-bed"></i> Manage Rooms</a></li>
+                <li><a href="#gallery"><i class="fas fa-images"></i> Manage Gallery</a></li>
+                
+                <li class="divider">USER MANAGEMENT</li>
+                <li><a href="#users"><i class="fas fa-users"></i> Manage Users</a></li>
+                <li><a href="#add-user"><i class="fas fa-user-plus"></i> Add New User</a></li>
+                
+                <li class="divider">STAFF MANAGEMENT</li>
+                <li><a href="#staff"><i class="fas fa-user-tie"></i> Manage Staff</a></li>
+                <li><a href="#add-staff"><i class="fas fa-user-plus"></i> Add New Staff</a></li>
+                
+                <li class="divider">COMMUNICATION</li>
+                <li><a href="#contacts"><i class="fas fa-envelope"></i> Contact Messages</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <h1><i class="fas fa-cog"></i> Hotel Admin Panel</h1>
+                <div class="header-info">
+                    <span id="last-updated"></span>
+                    <span id="server-status" class="status-online">● Server Connected</span>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- ========== DASHBOARD ========== -->
+                <div id="dashboard" class="section active">
+                    <h2><i class="fas fa-dashboard"></i> Dashboard Overview</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="dashboard-users">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="dashboard-staff">0</h3>
+                                <p>Total Staff</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="dashboard-rooms">0</h3>
+                                <p>Total Rooms</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="dashboard-messages">0</h3>
+                                <p>Unread Messages</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <a href="#add-user" class="action-btn">
+                                <i class="fas fa-user-plus"></i>
+                                Add User
+                            </a>
+                            <a href="#add-staff" class="action-btn">
+                                <i class="fas fa-user-tie"></i>
+                                Add Staff
+                            </a>
+                            <a href="#rooms" class="action-btn">
+                                <i class="fas fa-bed"></i>
+                                Add Room
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== HERO SECTION ========== -->
+                <div id="hero" class="section">
+                    <h2><i class="fas fa-image"></i> Hero Section Editor</h2>
+                    <div class="section-card">
+                        <form id="hero-form">
+                            <div class="form-group">
+                                <label for="hero-title">Hero Title</label>
+                                <input type="text" id="hero-title" name="title" placeholder="Enter hero title">
+                            </div>
+                            <div class="form-group">
+                                <label for="hero-description">Hero Description</label>
+                                <textarea id="hero-description" name="description" placeholder="Enter hero description" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="hero-image">Hero Background Image</label>
+                                <input type="file" id="hero-image" name="image" accept="image/*">
+                                <small class="form-text">Leave empty to keep current image</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Hero Section
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ========== ABOUT SECTION ========== -->
+                <div id="about" class="section">
+                    <h2><i class="fas fa-info-circle"></i> About Section Editor</h2>
+                    <div class="section-card">
+                        <form id="about-form">
+                            <div class="form-group">
+                                <label for="about-title">About Title</label>
+                                <input type="text" id="about-title" name="title" placeholder="Enter about title">
+                            </div>
+                            <div class="form-group">
+                                <label for="about-description">About Description</label>
+                                <textarea id="about-description" name="description" placeholder="Enter about description" rows="5"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update About Section
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ========== ROOMS MANAGEMENT ========== -->
+                <div id="rooms" class="section">
+                    <h2><i class="fas fa-bed"></i> Manage Rooms</h2>
+                    
+                    <div class="section-card">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Room</h3>
+                        <form id="add-room-form">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="room-name">Room Name</label>
+                                    <input type="text" id="room-name" name="title" placeholder="Enter room name" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="room-price">Price per Night ($)</label>
+                                    <input type="number" id="room-price" name="price" placeholder="Enter price" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="room-description">Room Description</label>
+                                <textarea id="room-description" name="description" placeholder="Enter room description" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="room-image">Room Image</label>
+                                <input type="file" id="room-image" name="image" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i> Add Room
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="section-card">
+                        <h3><i class="fas fa-list"></i> Existing Rooms</h3>
+                        <div id="rooms-container" class="items-grid">
+                            <!-- Rooms will be loaded here -->
+                            <div class="loading">Loading rooms...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== GALLERY MANAGEMENT ========== -->
+                <div id="gallery" class="section">
+                    <h2><i class="fas fa-images"></i> Manage Gallery</h2>
+                    
+                    <div class="section-card">
+                        <h3><i class="fas fa-plus-circle"></i> Add New Image</h3>
+                        <form id="add-gallery-form">
+                            <div class="form-group">
+                                <label for="gallery-title">Image Title</label>
+                                <input type="text" id="gallery-title" name="title" placeholder="Enter image title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gallery-image">Gallery Image</label>
+                                <input type="file" id="gallery-image" name="image" accept="image/*" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i> Add to Gallery
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="section-card">
+                        <h3><i class="fas fa-list"></i> Gallery Images</h3>
+                        <div id="gallery-container" class="items-grid">
+                            <!-- Gallery images will be loaded here -->
+                            <div class="loading">Loading gallery...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== USERS MANAGEMENT ========== -->
+                <div id="users" class="section">
+                    <h2><i class="fas fa-users"></i> Manage Users</h2>
+                    
+                    <div class="section-card">
+                        <div class="table-header">
+                            <h3><i class="fas fa-list"></i> All Users</h3>
+                            <a href="#add-user" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> Add New
+                            </a>
+                        </div>
+                        
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label for="user-status-filter">Status:</label>
+                                <select id="user-status-filter">
+                                    <option value="all">All</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="search-group">
+                                <input type="text" id="user-search" placeholder="Search users...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="users-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>City</th>
+                                        <th>Status</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-container">
+                                    <tr>
+                                        <td colspan="8" class="no-data">
+                                            <i class="fas fa-users"></i>
+                                            <p>No users found</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== ADD USER ========== -->
+                <div id="add-user" class="section">
+                    <h2><i class="fas fa-user-plus"></i> Add New User</h2>
+                    
+                    <div class="section-card">
+                        <form id="add-user-form">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="user-name">Full Name *</label>
+                                    <input type="text" id="user-name" name="name" placeholder="Enter full name" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="user-email">Email Address *</label>
+                                    <input type="email" id="user-email" name="email" placeholder="Enter email" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="user-phone">Phone Number *</label>
+                                    <input type="text" id="user-phone" name="phone" placeholder="Enter phone number" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="user-city">City *</label>
+                                    <input type="text" id="user-city" name="city" placeholder="Enter city" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-address">Full Address *</label>
+                                <textarea id="user-address" name="address" placeholder="Enter complete address" rows="2" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-status">Status</label>
+                                <select id="user-status" name="status">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Save User
+                                </button>
+                                <a href="#users" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ========== EDIT USER MODAL ========== -->
+                <div id="edit-user-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-edit"></i> Edit User</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="edit-user-form">
+                                <input type="hidden" id="edit-user-id" name="id">
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-user-name">Full Name *</label>
+                                        <input type="text" id="edit-user-name" name="name" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-user-email">Email *</label>
+                                        <input type="email" id="edit-user-email" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-user-phone">Phone *</label>
+                                        <input type="text" id="edit-user-phone" name="phone" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-user-city">City *</label>
+                                        <input type="text" id="edit-user-city" name="city" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-user-address">Address *</label>
+                                    <textarea id="edit-user-address" name="address" rows="2" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-user-status">Status</label>
+                                    <select id="edit-user-status" name="status">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Update User
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== STAFF MANAGEMENT ========== -->
+                <div id="staff" class="section">
+                    <h2><i class="fas fa-user-tie"></i> Manage Staff</h2>
+                    
+                    <div class="section-card">
+                        <div class="table-header">
+                            <h3><i class="fas fa-list"></i> All Staff Members</h3>
+                            <a href="#add-staff" class="btn btn-primary btn-sm">
+                                <i class="fas fa-user-plus"></i> Add New
+                            </a>
+                        </div>
+                        
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label for="staff-status-filter">Status:</label>
+                                <select id="staff-status-filter">
+                                    <option value="all">All</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="staff-department-filter">Department:</label>
+                                <select id="staff-department-filter">
+                                    <option value="all">All</option>
+                                    <option value="Management">Management</option>
+                                    <option value="Housekeeping">Housekeeping</option>
+                                    <option value="Front Desk">Front Desk</option>
+                                    <option value="Kitchen">Kitchen</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="search-group">
+                                <input type="text" id="staff-search" placeholder="Search staff...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="staff-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Position</th>
+                                        <th>Department</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Salary</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staff-container">
+                                    <tr>
+                                        <td colspan="9" class="no-data">
+                                            <i class="fas fa-user-tie"></i>
+                                            <p>No staff members found</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== ADD STAFF ========== -->
+                <div id="add-staff" class="section">
+                    <h2><i class="fas fa-user-plus"></i> Add New Staff</h2>
+                    
+                    <div class="section-card">
+                        <form id="add-staff-form">
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="staff-name">Full Name *</label>
+                                    <input type="text" id="staff-name" name="name" placeholder="Enter full name" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="staff-email">Email Address *</label>
+                                    <input type="email" id="staff-email" name="email" placeholder="Enter email" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="staff-phone">Phone Number *</label>
+                                    <input type="text" id="staff-phone" name="phone" placeholder="Enter phone number" required>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="staff-position">Position *</label>
+                                    <input type="text" id="staff-position" name="position" placeholder="e.g. Manager, Chef" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="staff-department">Department *</label>
+                                    <select id="staff-department" name="department" required>
+                                        <option value="">Select Department</option>
+                                        <option value="Management">Management</option>
+                                        <option value="Front Desk">Front Desk</option>
+                                        <option value="Housekeeping">Housekeeping</option>
+                                        <option value="Kitchen">Kitchen</option>
+                                        <option value="Maintenance">Maintenance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="staff-salary">Salary ($) *</label>
+                                    <input type="number" id="staff-salary" name="salary" placeholder="Enter salary" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="staff-address">Address</label>
+                                <textarea id="staff-address" name="address" placeholder="Enter address" rows="2"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="staff-emergency">Emergency Contact</label>
+                                    <input type="text" id="staff-emergency" name="emergencyContact" placeholder="Emergency contact number">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="staff-status">Status</label>
+                                    <select id="staff-status" name="status">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="staff-image">Profile Image</label>
+                                <input type="file" id="staff-image" name="image" accept="image/*">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Save Staff
+                                </button>
+                                <a href="#staff" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ========== EDIT STAFF MODAL ========== -->
+                <div id="edit-staff-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-edit"></i> Edit Staff</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="edit-staff-form">
+                                <input type="hidden" id="edit-staff-id" name="id">
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-name">Full Name *</label>
+                                        <input type="text" id="edit-staff-name" name="name" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-email">Email *</label>
+                                        <input type="email" id="edit-staff-email" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-phone">Phone *</label>
+                                        <input type="text" id="edit-staff-phone" name="phone" required>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-position">Position *</label>
+                                        <input type="text" id="edit-staff-position" name="position" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-department">Department *</label>
+                                        <select id="edit-staff-department" name="department" required>
+                                            <option value="Management">Management</option>
+                                            <option value="Front Desk">Front Desk</option>
+                                            <option value="Housekeeping">Housekeeping</option>
+                                            <option value="Kitchen">Kitchen</option>
+                                            <option value="Maintenance">Maintenance</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-salary">Salary ($) *</label>
+                                        <input type="number" id="edit-staff-salary" name="salary" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="edit-staff-address">Address</label>
+                                    <textarea id="edit-staff-address" name="address" rows="2"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-emergency">Emergency Contact</label>
+                                        <input type="text" id="edit-staff-emergency" name="emergencyContact">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="edit-staff-status">Status</label>
+                                        <select id="edit-staff-status" name="status">
+                                            <option value="active">Active</option>
+                                            <option value="inactive">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Update Staff
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== CONTACT MESSAGES ========== -->
+                <div id="contacts" class="section">
+                    <h2><i class="fas fa-envelope"></i> Contact Messages</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="total-contacts">0</h3>
+                                <p>Total Messages</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-envelope-open"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="unread-contacts">0</h3>
+                                <p>Unread</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="read-contacts">0</h3>
+                                <p>Read</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-reply-all"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="replied-contacts">0</h3>
+                                <p>Replied</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="filter-bar">
+                            <div class="filter-group">
+                                <label for="contact-status-filter">Filter:</label>
+                                <select id="contact-status-filter">
+                                    <option value="all">All Messages</option>
+                                    <option value="unread">Unread</option>
+                                    <option value="read">Read</option>
+                                    <option value="replied">Replied</option>
+                                </select>
+                            </div>
+                            <div class="search-group">
+                                <input type="text" id="contact-search" placeholder="Search messages...">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <button id="refresh-contacts" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="contacts-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contacts-container">
+                                    <tr>
+                                        <td colspan="7" class="no-data">
+                                            <i class="fas fa-envelope-open-text"></i>
+                                            <p>No contact messages</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Detail Modal -->
+                <div id="message-detail-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-envelope"></i> Message Details</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="message-detail">
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Name:</span>
+                                        <span class="detail-value" id="detail-name"></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Email:</span>
+                                        <span class="detail-value" id="detail-email"></span>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Phone:</span>
+                                        <span class="detail-value" id="detail-phone"></span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Date:</span>
+                                        <span class="detail-value" id="detail-date"></span>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <span class="detail-label">Subject:</span>
+                                        <span class="detail-value" id="detail-subject"></span>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item full-width">
+                                        <span class="detail-label">Message:</span>
+                                        <div class="detail-value message-content" id="detail-message"></div>
+                                    </div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Status:</span>
+                                        <span class="status-badge" id="detail-status"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a id="reply-email-btn" class="btn btn-primary" target="_blank">
+                                <i class="fas fa-reply"></i> Reply
+                            </a>
+                            <button id="mark-as-read-btn" class="btn btn-secondary">
+                                <i class="fas fa-check"></i> Mark Read
+                            </button>
+                            <button id="mark-as-replied-btn" class="btn btn-success">
+                                <i class="fas fa-check-double"></i> Mark Replied
+                            </button>
+                            <button id="delete-message-btn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
